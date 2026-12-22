@@ -56,10 +56,10 @@ test('service worker caches every required file, serves it offline and preserves
   const listeners={};
   const cacheData=new Map();
   const removed=[];
-  const cache={addAll:async files=>{for(const f of files){assert.ok(existsSync(new URL(f==='./'?'./index.html':f,root)),`Missing offline resource ${f}`);cacheData.set(new URL(f,'https://example.test/patrol/').href,{ok:true,file:f});}},match:async req=>cacheData.get(new URL(typeof req==='string'?req:req.url,'https://example.test/patrol/').href)};
+  const cache={addAll:async files=>{for(const request of files){assert.equal(request.cache,'reload');const f='./'+new URL(request.url).pathname.replace('/patrol/','');assert.ok(existsSync(new URL(f==='./'?'./index.html':f,root)),`Missing offline resource ${f}`);cacheData.set(request.url,{ok:true,file:f});}},match:async req=>cacheData.get(new URL(typeof req==='string'?req:req.url,'https://example.test/patrol/').href)};
   const self={location:{origin:'https://example.test'},registration:{scope:'https://example.test/patrol/'},clients:{claim:async()=>{}},addEventListener:(name,fn)=>listeners[name]=fn};
   const caches={open:async()=>cache,keys:async()=>['tynes-pet-patrol-v0','unrelated-app-cache'],delete:async key=>removed.push(key)};
-  vm.runInNewContext(readFileSync(new URL('../sw.js',import.meta.url),'utf8'),{self,caches,URL,Response,fetch:async()=>{throw Error('offline');}});
+  vm.runInNewContext(readFileSync(new URL('../sw.js',import.meta.url),'utf8'),{self,caches,URL,Request,Response,fetch:async()=>{throw Error('offline');}});
   await new Promise((resolve,reject)=>listeners.install({waitUntil:p=>p.then(resolve,reject)}));
   await new Promise((resolve,reject)=>listeners.activate({waitUntil:p=>p.then(resolve,reject)}));
   assert.deepEqual(removed,['tynes-pet-patrol-v0']);
