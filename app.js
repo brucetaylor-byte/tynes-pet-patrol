@@ -58,7 +58,7 @@ function today() {
   <section class="card"><label for="daily-note" class="note-label">A note for the day</label><textarea id="daily-note" maxlength="4000" placeholder="Anything worth remembering?" ${storageError ? 'disabled' : ''}>${esc(state.days[selectedDate]?.note || '')}</textarea><p class="save-hint" id="note-status">Saved on this phone as you type.</p></section></div>`;
 }
 function pets() {
-  return `<div class="eyebrow">Know your housemates</div><h1>Meet the crew.</h1><p class="muted" style="margin-top:14px">Three very different personalities. Tap any photo for a closer look.</p><div class="pet-grid">${PETS.map(p => `<article class="pet-card" data-pet="${p.id}">${photo(p.image,p.name+' — '+p.type,'pet-cover')}<div class="pet-info"><div class="eyebrow" style="margin-bottom:6px">${esc(p.type)}</div><h2>${p.name}</h2><div class="nickname">“${p.nickname}”</div><p>${esc(p.personality)}</p><dl><dt>Outside</dt><dd>${esc(p.outside)}</dd>${p.sleep ? `<dt>Bedtime</dt><dd>${esc(p.sleep)}</dd>` : ''}<dt>Breakfast</dt><dd>${esc(p.breakfast)}</dd><dt>Dinner</dt><dd>${esc(p.dinner)}</dd><dt>His / her place at the table</dt><dd>${esc(p.bowlText)}</dd></dl>${photo(p.bowl,p.name+'’s bowl — '+p.bowlText,'bowl')}${p.escape ? `<aside class="notice"><div><strong>If the Void escapes</strong>${esc(p.escape)}</div></aside>` : ''}</div></article>`).join('')}</div>`;
+  return `<div class="eyebrow">Know your housemates</div><h1>Meet the crew.</h1><p class="muted" style="margin-top:14px">Three very different personalities. Tap any photo for a closer look.</p><div class="pet-grid">${PETS.map(p => `<article class="pet-card" data-pet="${p.id}">${photo(p.image,p.name+' — '+p.type,'pet-cover')}<div class="pet-info"><div class="eyebrow" style="margin-bottom:6px">${esc(p.type)}</div><h2>${p.name}</h2><div class="nickname">“${p.nickname}”</div><p>${esc(p.personality)}</p><dl><dt>Outside</dt><dd>${esc(p.outside)}</dd>${p.sleep ? `<dt>Bedtime</dt><dd>${esc(p.sleep)}</dd>` : ''}<dt>Breakfast</dt><dd>${esc(p.breakfast)}</dd><dt>Dinner</dt><dd>${esc(p.dinner)}</dd><dt>Bowl & feeding spot</dt><dd>${esc(p.bowlText)}</dd></dl>${photo(p.bowl,p.name+'’s bowl — '+p.bowlText,'bowl')}${p.escape ? `<aside class="notice"><div><strong>If the Void escapes</strong>${esc(p.escape)}</div></aside>` : ''}</div></article>`).join('')}</div>`;
 }
 function guide() {
   const contacts = [['bruce','Call Bruce'], ['backup','Backup contact'], ['vet','Call the vet']].filter(([key]) => state.contacts[key]);
@@ -161,7 +161,7 @@ window.addEventListener('storage',event=>{
 async function confirmOffline() {
   if (!('caches' in window)) return;
   const names = await caches.keys();
-  offlineReady = names.includes('tynes-pet-patrol-v1') && Boolean(await (await caches.open('tynes-pet-patrol-v1')).match('./index.html'));
+  offlineReady = names.includes('tynes-pet-patrol-v2') && Boolean(await (await caches.open('tynes-pet-patrol-v2')).match('./index.html'));
   const label = document.querySelector('#offline-status');
   if(label) label.textContent = offlineReady ? '● Ready offline · photos included' : '○ Offline setup incomplete · open online to finish';
 }
