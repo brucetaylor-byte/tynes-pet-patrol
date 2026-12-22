@@ -1,0 +1,20 @@
+<!doctype html><html lang="en-AU"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#244c3d"><title>Refresh Pet Patrol</title><style>body{font:16px system-ui;background:#f7f5ed;color:#244c3d;max-width:480px;margin:15vh auto;padding:24px;line-height:1.6}h1{font:36px Georgia}a,button{display:inline-block;background:#244c3d;color:white;border:0;border-radius:12px;padding:12px 18px;text-decoration:none;font:inherit}[hidden]{display:none!important}</style><h1>Fresh photos incoming. 🐾</h1><p id="status" role="status">Updating Pet Patrol. Your checklist progress stays saved.</p><a href="./#pets" id="continue" hidden>Open Pet Patrol</a><script>
+const statusLine=document.querySelector('#status');
+const continueLink=document.querySelector('#continue');
+let finished=false;
+function finish(){if(finished)return;finished=true;statusLine.textContent='Updated. Opening the crew…';continueLink.hidden=false;location.replace('./#pets');}
+async function update(){
+ if(!('serviceWorker' in navigator)){finish();return;}
+ const registration=await navigator.serviceWorker.register('./sw.js?v=5',{scope:'./',updateViaCache:'none'});
+ const activate=()=>{if(registration.waiting)registration.waiting.postMessage({type:'SKIP_WAITING'});};
+ navigator.serviceWorker.addEventListener('controllerchange',finish,{once:true});
+ if(registration.waiting){activate();return;}
+ const worker=registration.installing;
+ if(worker){worker.addEventListener('statechange',()=>{if(worker.state==='installed')activate();if(worker.state==='activated')finish();if(worker.state==='redundant')throw new Error('Update did not install');});}
+ else if(registration.active){finish();return;}
+ registration.addEventListener('updatefound',()=>{const next=registration.installing;next?.addEventListener('statechange',()=>{if(next.state==='installed')activate();if(next.state==='activated')finish();});});
+ await registration.update();activate();
+}
+update().catch(()=>{statusLine.textContent='The update could not finish. Please keep this page open and check your internet connection, then reload.';continueLink.hidden=false;});
+setTimeout(()=>{if(!finished){statusLine.textContent='The update is taking a little longer. Keep this page open, or use the link below to return to the app.';continueLink.hidden=false;}},20000);
+</script></html>

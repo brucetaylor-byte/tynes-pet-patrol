@@ -1,10 +1,10 @@
-const CACHE = 'tynes-pet-patrol-v4';
+const CACHE = 'tynes-pet-patrol-v5';
 const FILES = [
-  './', './index.html', './styles.css', './app.js', './model.js', './manifest.webmanifest',
+  './', './index.html', './styles.css?v=5', './app.js?v=5', './model.js?v=5', './manifest.webmanifest?v=5',
   './assets/icon.svg', './assets/icon-192.png', './assets/icon-512.png', './assets/icon-maskable.png',
-  './assets/monte.jpg', './assets/malcolm.jpg', './assets/muji.jpg',
-  './assets/monte-bowl.jpg', './assets/malcolm-bowl.jpg', './assets/muji-bowl.jpg',
-  './assets/dog-food.jpg', './assets/churus.jpg', './assets/eating-table.jpg', './assets/instructions.jpg'
+  './assets/monte.jpg?v=5', './assets/malcolm.jpg?v=5', './assets/muji.jpg?v=5',
+  './assets/monte-bowl.jpg?v=5', './assets/malcolm-bowl.jpg?v=5', './assets/muji-bowl.jpg?v=5',
+  './assets/dog-food.jpg?v=5', './assets/churus.jpg?v=5', './assets/eating-table.jpg?v=5', './assets/instructions.jpg?v=5'
 ];
 self.addEventListener('install', event => event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES.map(path => new Request(new URL(path, self.registration.scope), { cache: 'reload' }))))));
 self.addEventListener('activate', event => event.waitUntil((async()=>{

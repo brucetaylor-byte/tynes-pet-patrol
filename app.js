@@ -1,4 +1,4 @@
-import { DATES, PETS, TASKS, emptyState, parseState, setTask, badges, champion, defaultDate, localDate } from './model.js';
+import { DATES, PETS, TASKS, emptyState, parseState, setTask, badges, champion, defaultDate, localDate } from './model.js?v=5';
 
 const STORAGE_KEY = 'tynes-pet-patrol-2026-v1';
 const main = document.querySelector('main');
@@ -30,7 +30,7 @@ function toast(message) {
   toastTimer = setTimeout(() => el.classList.remove('show'), 4500);
 }
 function photo(file, alt, cls = '') {
-  return `<button class="photo-button" data-photo="${esc(file)}" data-caption="${esc(alt)}" aria-label="Enlarge photo: ${esc(alt)}"><img class="${cls}" src="./assets/${esc(file)}" alt="${esc(alt)}" loading="lazy"></button>`;
+  return `<button class="photo-button" data-photo="${esc(file)}" data-caption="${esc(alt)}" aria-label="Enlarge photo: ${esc(alt)}"><img class="${cls}" src="./assets/${esc(file)}?v=5" alt="${esc(alt)}" loading="lazy"></button>`;
 }
 function badgeRow(date) {
   const earned = badges(state, date);
@@ -48,7 +48,7 @@ function session(group, icon, name, subtitle) {
 function today() {
   const count = TASKS.filter(t => state.days[selectedDate]?.tasks?.[t.id]).length;
   const startNote = localDate() < DATES[0] ? '<p class="footnote">Getting ready? The first care day is Thursday 24 December. Leave the ticks clear until each job is actually done.</p>' : '';
-  return `<section class="hero"><div><div class="eyebrow">Your Christmas mission</div><h1>Three pets.<br>One excellent <span>Tyne.</span></h1><p>A little care, a few cuddles, and absolutely no indoor poop patrol.</p></div><div class="hero-crew" aria-hidden="true">${PETS.map(p => `<img src="./assets/${p.image}" alt="">`).join('')}</div></section>
+  return `<section class="hero"><div><div class="eyebrow">Your Christmas mission</div><h1>Three pets.<br>One excellent <span>Tyne.</span></h1><p>A little care, a few cuddles, and absolutely no indoor poop patrol.</p></div><div class="hero-crew" aria-hidden="true">${PETS.map(p => `<img src="./assets/${p.image}?v=5" alt="">`).join('')}</div></section>
   ${startNote}<div class="days" role="group" aria-label="Choose care day">${DATES.map(d => `<button class="day" data-date="${d}" aria-label="${longDate(d)}${badges(state,d).daily ? ', daily badge earned' : ''}" aria-pressed="${d === selectedDate}"><small>${dayName(d)}</small><strong>${d.slice(-2)}</strong><small>${d === '2026-12-25' ? 'Christmas' : 'December'}</small>${badges(state,d).daily ? '<span class="dot"></span>' : ''}</button>`).join('')}</div>
   <aside class="notice"><span aria-hidden="true">🚪</span><div><strong>Watch the doors. The Void is lurking.</strong>Malcolm stays inside or uses his cat run only. <a href="#pets">Meet the escape artist →</a></div></aside>
   <section class="progress-card"><div class="progress-line"><div><div class="eyebrow" style="margin-bottom:5px">${esc(longDate(selectedDate))}</div><h2>${count === TASKS.length ? 'All pets sorted. Nice one, Tyne!' : 'Today’s little acts of care'}</h2></div><strong id="count">${count}/${TASKS.length}</strong></div><progress max="${TASKS.length}" value="${count}" aria-label="Daily tasks completed">${count}/${TASKS.length}</progress>${badgeRow(selectedDate)}</section>
@@ -131,7 +131,7 @@ main.addEventListener('click', async event => {
   }
   const image = event.target.closest('[data-photo]');
   if (image) {
-    document.querySelector('#large-photo').src = `./assets/${image.dataset.photo}`;
+    document.querySelector('#large-photo').src = `./assets/${image.dataset.photo}?v=5`;
     document.querySelector('#large-photo').alt = image.dataset.caption;
     document.querySelector('#photo-caption').textContent = image.dataset.caption;
     document.querySelector('#photo-dialog').showModal();
@@ -161,7 +161,7 @@ window.addEventListener('storage',event=>{
 async function confirmOffline() {
   if (!('caches' in window)) return;
   const names = await caches.keys();
-  offlineReady = names.includes('tynes-pet-patrol-v4') && Boolean(await (await caches.open('tynes-pet-patrol-v4')).match('./index.html'));
+  offlineReady = names.includes('tynes-pet-patrol-v5') && Boolean(await (await caches.open('tynes-pet-patrol-v5')).match('./index.html'));
   const label = document.querySelector('#offline-status');
   if(label) label.textContent = offlineReady ? '● Ready offline · photos included' : '○ Offline setup incomplete · open online to finish';
 }
@@ -172,7 +172,7 @@ if ('serviceWorker' in navigator) {
   let refreshing = false;
   let hadController = Boolean(navigator.serviceWorker.controller);
   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(refreshing)return;if(hadController){refreshing=true;location.reload();}else{hadController=true;confirmOffline().catch(()=>{});}});
-  navigator.serviceWorker.register('./sw.js').then(async reg=>{
+  navigator.serviceWorker.register('./sw.js?v=5', { updateViaCache: 'none' }).then(async reg=>{
     registration = reg;
     const markUpdate=()=>document.querySelectorAll('[data-update]').forEach(el=>el.hidden=!reg.waiting);
     markUpdate();
