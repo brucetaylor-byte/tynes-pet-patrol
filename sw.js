@@ -1,4 +1,4 @@
-const CACHE = 'tynes-pet-patrol-v2';
+const CACHE = 'tynes-pet-patrol-v3';
 const FILES = [
   './', './index.html', './styles.css', './app.js', './model.js', './manifest.webmanifest',
   './assets/icon.svg', './assets/icon-192.png', './assets/icon-512.png', './assets/icon-maskable.png',
