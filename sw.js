@@ -1,4 +1,4 @@
-const CACHE = 'tynes-pet-patrol-v3';
+const CACHE = 'tynes-pet-patrol-v4';
 const FILES = [
   './', './index.html', './styles.css', './app.js', './model.js', './manifest.webmanifest',
   './assets/icon.svg', './assets/icon-192.png', './assets/icon-512.png', './assets/icon-maskable.png',
@@ -6,7 +6,7 @@ const FILES = [
   './assets/monte-bowl.jpg', './assets/malcolm-bowl.jpg', './assets/muji-bowl.jpg',
   './assets/dog-food.jpg', './assets/churus.jpg', './assets/eating-table.jpg', './assets/instructions.jpg'
 ];
-self.addEventListener('install', event => event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES))));
+self.addEventListener('install', event => event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES.map(path => new Request(new URL(path, self.registration.scope), { cache: 'reload' }))))));
 self.addEventListener('activate', event => event.waitUntil((async()=>{
   for (const key of await caches.keys()) if(key.startsWith('tynes-pet-patrol-') && key !== CACHE) await caches.delete(key);
   await self.clients.claim();

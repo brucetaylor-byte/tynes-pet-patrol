@@ -47,6 +47,6 @@ Pet care text follows Bruce’s supplied checklist and chat instructions. Water 
 
 Edit care content and dates in `model.js`, screens in `app.js`, styling in `styles.css`, and photographs in `assets/`. Keep the filenames or update references in both the model/screens and `sw.js`.
 
-**On every release, change the cache version in both `sw.js` and `app.js`** (currently `tynes-pet-patrol-v3`). Ensure every resource in `sw.js` exists. Users with the app already open see **New version ready · update**; tapping it activates the waiting worker and reloads the app. Progress stays in local storage. New photographs are cached with the next app release.
+**On every release, change the cache version in both `sw.js` and `app.js`** (currently `tynes-pet-patrol-v4`). Ensure every resource in `sw.js` exists. Users with the app already open see **New version ready · update**; tapping it activates the waiting worker and reloads the app. Progress stays in local storage. New photographs are cached with the next app release.
 
 This repository is independent of Stripe Estimation and all other projects.

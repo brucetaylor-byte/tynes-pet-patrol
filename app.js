@@ -161,7 +161,7 @@ window.addEventListener('storage',event=>{
 async function confirmOffline() {
   if (!('caches' in window)) return;
   const names = await caches.keys();
-  offlineReady = names.includes('tynes-pet-patrol-v3') && Boolean(await (await caches.open('tynes-pet-patrol-v3')).match('./index.html'));
+  offlineReady = names.includes('tynes-pet-patrol-v4') && Boolean(await (await caches.open('tynes-pet-patrol-v4')).match('./index.html'));
   const label = document.querySelector('#offline-status');
   if(label) label.textContent = offlineReady ? '● Ready offline · photos included' : '○ Offline setup incomplete · open online to finish';
 }
